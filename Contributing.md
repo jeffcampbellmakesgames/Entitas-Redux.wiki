@@ -1,0 +1,1 @@
+For information on how to contribute and code style guidelines, please visit [here](https://github.com/jeffcampbellmakesgames/Entitas-Redux/blob/develop/CONTRIBUTING.md).
