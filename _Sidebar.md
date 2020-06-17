@@ -11,6 +11,7 @@
 - [[Tutorials|Tutorials]]
     - [[Hello World|Hello World]]
 - [[Concepts|Concepts]]
+    - [[Contexts|Contexts]]
     - [[Components|Components]]
     - [[Entities|Entities]]
     - [[Systems|Systems]]
