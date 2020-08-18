@@ -60,17 +60,20 @@ There are several different variations of components supported by EntitasRedux t
 
 ## Flag
 
-A flag component that indicates a true or false state about an `Entity` and does not have any other information associated with it. It is typically implemented as a component with zero members and decorated with a special `[Flag]` attribute. It's useful for identifying a quick true/false state about an entity and has a slightly different `Entity` API than a standard component.
+A flag component that indicates a true or false state about an `Entity` and does not have any other information associated with it. It is typically implemented as a component with zero members. A `[FlagPrefix]` attribute can be used to add a custom prefix to the code-generated API rather than using the default prefix **Is**. It's useful for identifying a quick true/false state about an entity and has a slightly different `Entity` API than a standard component.
 
 ```csharp
 using JCMG.EntitasRedux;
 using UnityEngine;
 
-public class IsEnemyComponent : IComponent { }
+public class EnemyComponent : IComponent { }
 
-public class IsNPCComponent : IComponent { }
+public class NPCComponent : IComponent { }
 
-public class IsPlayerComponent : IComponent { }
+public class PlayerComponent : IComponent { }
+
+[FlagPrefix("Has")]
+public class PlagueComponent : IComponent { }
 ```
 
 **Example API Usage for Flags**
@@ -78,11 +81,32 @@ public class IsPlayerComponent : IComponent { }
 entity.IsEnemy = false;
 entity.IsNPC = false;
 entity.IsPlayer = true;
+
+// This flag component uses a custom prefix
+entity.HasPlague = false;
 ```
 
 ## Unique
 
-TODO
+A unique component is a global component that exists on the `Context` rather than an `Entity`. A component is marked as unique when decorated with the `[Unique]` attribute. A unique component is useful when there is shared or global state to the entire `Context`.
+
+**Defining a Unique Component**
+```csharp
+using JCMG.EntitasRedux;
+
+[Unique]
+public class ExampleUniqueComponent : IComponent 
+{
+    public string value;
+}
+```
+
+**Example Unique Component API usage**
+```csharp
+// In this example, the name of the context is Game
+Contexts.SharedInstance.Game.SetExampleUnique("Foo");
+Contexts.SharedInstance.Game.RemoveExampleUnique();
+```
 
 ## Event
 
