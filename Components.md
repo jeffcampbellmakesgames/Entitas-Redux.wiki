@@ -193,5 +193,80 @@ The `priority` parameter is used as a way to define an execution order amongst a
 
 ## Cleanup
 
-TODO
+Adding an `[Cleanup]` attribute to a component generates an `ICleanup` system and the logic of that system changes based on what `CleanupMode` enum value is supplied.
+
+* Decorating a component with `[Cleanup(CleanupMode.RemoveComponent)]` will result in a new `ICleanup` system that removes components of that type from entities.
+* Decorating a component with `[Cleanup(CleanupMode.DestroyEntity)]` will result in a new `ICleanup` system that destroys all entities with that component.
+
+**Example Cleanup Component**
+```csharp
+using JCMG.EntitasRedux;
+
+[VisualDebug]
+[Cleanup(CleanupMode.DestroyEntity)]
+[Cleanup(CleanupMode.RemoveComponent)]
+public sealed class DestroyedComponent : IComponent
+{
+}
+```
+
+**Generated Cleanup System to Destroy Entities `RemoveDestroyedFromVisualDebugEntitiesSystem`**
+```csharp
+using System.Collections.Generic;
+using JCMG.EntitasRedux;
+
+public sealed class DestroyVisualDebugEntitiesWithDestroyedSystem : ICleanupSystem
+{
+	private readonly IGroup<VisualDebugEntity> _group;
+	private readonly List<VisualDebugEntity> _entities;
+
+	public DestroyVisualDebugEntitiesWithDestroyedSystem(IContext<VisualDebugEntity> context)
+	{
+		_group = context.GetGroup(VisualDebugMatcher.Destroyed);
+		_entities = new List<VisualDebugEntity>();
+	}
+
+	/// <summary>
+	/// Performs cleanup logic after other systems have executed.
+	/// </summary>
+	public void Cleanup()
+	{
+		_group.GetEntities(_entities);
+		for (var i = 0; i < _entities.Count; ++i)
+		{
+			_entities[i].Destroy();
+		}
+	}
+}
+```
+
+**Generated Cleanup System to Remove Components from Entities `DestroyVisualDebugEntitiesWithDestroyedSystem`**
+```csharp
+using System.Collections.Generic;
+using JCMG.EntitasRedux;
+
+public sealed class RemoveDestroyedFromVisualDebugEntitiesSystem : ICleanupSystem
+{
+	private readonly IGroup<VisualDebugEntity> _group;
+	private readonly List<VisualDebugEntity> _entities;
+
+	public RemoveDestroyedFromVisualDebugEntitiesSystem(IContext<VisualDebugEntity> context)
+	{
+		_group = context.GetGroup(VisualDebugMatcher.Destroyed);
+		_entities = new List<VisualDebugEntity>();
+	}
+
+	/// <summary>
+	/// Performs cleanup logic after other systems have executed.
+	/// </summary>
+	public void Cleanup()
+	{
+		_group.GetEntities(_entities);
+		for (var i = 0; i < _entities.Count; ++i)
+		{
+			_entities[i].IsDestroyed = false;
+		}
+	}
+}
+```
 
