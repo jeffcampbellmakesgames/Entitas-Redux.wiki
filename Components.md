@@ -110,7 +110,86 @@ Contexts.SharedInstance.Game.RemoveExampleUnique();
 
 ## Event
 
-TODO
+Adding an `[Event]` attribute to a component generates additional interfaces and systems for reactive logic based on the component being changed on an `Entity`. This is ideal for use-cases like reactive UX/UI where an player-facing element should be updated based on a component change. 
+
+This is different from reactive systems in that using the `[Event]` attribute and generated listener interfaces, systems would be better for external services, views, or traditional `MonoBehaviour`-based components that need to be updated based on a component change whereas reactive systems are better for organizing reactive systemic logic largely in the `Context` itself.
+
+The `[Event]` attribute accepts several arguments that can alter what interfaces, systems are generated.
+
+```csharp
+public EventAttribute(EventTarget eventTarget, EventType eventType = EventType.Added, int priority = 0)
+```
+
+### EventTarget
+
+The `EventTarget` enum denotes what event listeners should be invoked when a component is changed. 
+
+* If `EventTarget.Any` is specified, whenever any `Entity` has that component changed, all event listeners on every entity that has that component will be invoked.
+* If `EventTarget.Self` is specified, whenever an `Entity` has that component changed, only the event listeners on that `Entity` will be invoked.
+
+```csharp
+public enum EventTarget
+{
+	Any,
+	Self
+}
+```
+
+### EventType
+
+The `EventType` enum denotes what type of component change should trigger an event listener to be invoked.
+
+* If `EventType.Added` is specified or no `EventType` parameter is supplied (this is the default value), event listeners will be invoked whenever the component is added, updated, or replaced.
+* If `EventType.Removed` is specified, event listeners will be invoked whenever the component is removed from an entity.
+
+```csharp
+public enum EventType
+{
+	Added,
+	Removed
+}
+```
+
+**Example Event Component**
+```csharp
+[Game]
+[Event(EventTarget.Self)]
+public class PositionComponent : IComponent
+{
+  public float x;
+  public float y;
+}
+```
+
+**Example Listener Interface Generated**
+```csharp
+public interface IPositionListener 
+{
+    void OnPosition(GameEntity entity, string value);
+}
+```
+
+**Example Listener Implementation**
+```csharp
+public class TestPositionListener : IPositionListener 
+{
+    public void OnPosition(GameEntity entity, string value)
+    {
+        // Do Nothing
+    }
+}
+```
+
+**Example Event API Usage**
+```csharp
+IPositionListener listener = new TestPositionListener();
+entity.AddPositionListener(listener);
+entity.RemovePositionListener(listener);
+```
+
+### Priority
+
+The `priority` parameter is used as a way to define an execution order amongst all other event systems that are generated.
 
 ## Cleanup
 
