@@ -270,3 +270,14 @@ public sealed class RemoveDestroyedFromVisualDebugEntitiesSystem : ICleanupSyste
 }
 ```
 
+## Custom Component Name
+TODO
+
+## DontGenerate
+TODO
+
+## Primary Entity Index
+TODO
+
+## Entity Index
+TODO
