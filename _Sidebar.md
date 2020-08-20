@@ -17,3 +17,4 @@
     - [[Systems|Systems]]
     - [[Groups|Groups]]
     - [[Entity Indexes|Entity Indexes]]
+    - [[Blueprints|Blueprints]] 
