@@ -1,5 +1,5 @@
-TODO
-
+## Overview
+These are attributes that can be used to add additional functionality through code-generation. Some change how components are associated with an entity or `Context` while others generate helper or search functionality. 
 
 ## Unique
 
@@ -299,3 +299,7 @@ var gameContext = Contexts.SharedInstance.Game;
 // Retrieves all entities at the passed position
 var gameEntity = gameContext.GetEntitiesWithPosition(new Vector2Int(4,5));
 ```
+
+## PostConstructorAttribute
+
+TODO
