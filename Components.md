@@ -1,3 +1,4 @@
+## Overview
 Components are the building blocks of EntitasRedux that comprise the data for an Entity. By itself, an `Entity` is simple object with a unique identifier; the components are what associates data to that `Entity` and by extension the systems that associate behaviour with it. They are plain-old CSharp POCO objects whose intent is to define a specific, narrow subset of related data about an `Entity`. 
 
 A class is identified as a component by implementing `IComponent`. This enables discovery of it when code-generation is run so that it can be associated with an `Entity`
@@ -56,4 +57,35 @@ public class FooBarComponent : IComponent
 }
 ```
 
-There are several different variations of components supported by EntitasRedux to take into consideration. See [[Attributes|Attributes]] for more information.
+
+## Flag Component
+
+A flag component that indicates a true or false state about an `Entity` and does not have any other information associated with it. It is typically implemented as a component with zero members. A `[FlagPrefix]` attribute can be used to add a custom prefix to the code-generated API rather than using the default prefix **Is**. It's useful for identifying a quick true/false state about an entity and has a slightly different `Entity` API than a standard component.
+
+```csharp
+using JCMG.EntitasRedux;
+using UnityEngine;
+
+public class EnemyComponent : IComponent { }
+
+public class NPCComponent : IComponent { }
+
+public class PlayerComponent : IComponent { }
+
+[FlagPrefix("Has")]
+public class PlagueComponent : IComponent { }
+```
+
+**Example API Usage for Flags**
+```csharp
+entity.IsEnemy = false;
+entity.IsNPC = false;
+entity.IsPlayer = true;
+
+// This flag component uses a custom prefix
+entity.HasPlague = false;
+```
+
+## Additional options for Components 
+
+There are several different variations of components and additive functionality that can be generated through various attributes. Some alter how a component is associated with an entity or `Context` while others generate additional helper or search methods. See [[Attributes|Attributes]] for more information.
