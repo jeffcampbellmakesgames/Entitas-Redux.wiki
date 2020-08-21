@@ -344,7 +344,44 @@ public sealed class PositionComponent : JCMG.EntitasRedux.IComponent
 ```
 
 ## Primary Entity Index
-TODO
+
+The `[PrimaryEntityIndex]` attribute can be used on a public field of a component to indicate that it's value should be unique across all entities in that `Context`. In addition, a method will be generated for the `Context` that enables searching for an entity using that value. Internally, this creates a `PrimaryEntityIndex` using this component and field and adds it to the `Context` at runtime.
+
+**Example Attribute Usage**
+```csharp
+[Game]
+public class UniqueIDComponent : IComponent 
+{
+	[PrimaryEntityIndex]
+	public string value;
+}
+```
+
+**Example API Usage**
+```csharp
+var gameContext = Contexts.SharedInstance.Game;
+
+// Attempts to retrieve an entity whose UniqueIDComponent value is FooID
+var gameEntity = gameContext.GetEntityWithUniqueID("FooID");
+```
 
 ## Entity Index
-TODO
+The `[EntityIndex]` attribute can be used on a public field of a component to generate code for methods on the `Context` to enable retrieval of a collection of entities that have that component and whose field value matches the passed one. Internally this generates an `EntityIndex` for that component and value and adds it to the `Context`.
+
+```csharp
+[Game]
+public class PositionComponent : IComponent 
+{
+	[EntityIndex]
+	public Vector2Int value;
+}
+```
+
+**Example API Usage**
+```csharp
+var gameContext = Contexts.SharedInstance.Game;
+
+// Retrieves all entities at the passed position
+var gameEntity = gameContext.GetEntitiesWithPosition(new Vector2Int(4,5));
+```
+
