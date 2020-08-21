@@ -16,5 +16,6 @@
     - [[Entities|Entities]]
     - [[Systems|Systems]]
     - [[Groups|Groups]]
+    - [[Attributes|Attributes]]
     - [[Entity Indexes|Entity Indexes]]
     - [[Blueprints|Blueprints]] 
