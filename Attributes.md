@@ -302,4 +302,5 @@ var gameEntity = gameContext.GetEntitiesWithPosition(new Vector2Int(4,5));
 
 ## PostConstructorAttribute
 
-TODO
+The `[PostConstructor]` attribute is used by the `Contexts` class to execute additive logic in the `Contexts` class after all various `Context` instances have been initialized. This is largely used by code-generators to be able to insert and execute post-constructor logic in the `Contexts` class.
+
