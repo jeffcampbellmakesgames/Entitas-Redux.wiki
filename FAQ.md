@@ -6,3 +6,6 @@ TODO
 
 ## How does EntitasRedux compare to the original Entitas framework?
 TODO
+
+## How can I port my game from Entitas to EntitasRedux? What are common types of changes I should look out for?
+TODO
