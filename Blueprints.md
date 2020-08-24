@@ -7,7 +7,7 @@ A `Blueprint` offer's a developer a way to design groups of components that they
 <img src="https://github.com/jeffcampbellmakesgames/Entitas-Redux/blob/develop/Docs/Images/blueprint_so_example.png" alt="Blueprint Example" width="500"/>
 
 ## Functionality
-Each blueprint can contain a single instance of a distinct component type that context is associated with. When applied to an entity, a blueprint copies over all of the data from its local components to the passed entity as new components that are either replace existing components if already present or added as entirely new components This allows composition of an entity's data to be potentially constructed from one or more blueprints if desired.
+Each blueprint can contain a single instance of a distinct component type that context is associated with. When applied to an entity, a blueprint copies over all of the data from its local components to the passed entity as new components that either replace existing components if already present or added as entirely new components This allows composition of an entity's data to be potentially constructed from one or more blueprints if desired.
 
 **Example Blueprint API Usage**
 ```csharp
