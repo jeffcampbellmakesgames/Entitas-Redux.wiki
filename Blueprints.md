@@ -47,10 +47,82 @@ Each defined-context has their own blueprint classes generated via code-generati
 * **IVisualDebugBlueperint**: An interface containing the methods that both of the above types share.
 
 ## Constraints
-
+### Serialization
 Blueprints take advantage of the native Unity `[SerializeReference]` attribute to enable polymorphic serialization of components as a list of `IComponent` instances. What this means is that Unity ultimately is doing the work to serialize components on a blueprint and all of the usual rules around Unity serialization also apply here (the list of constraints below is not exhaustive, but illustrates some of the common gotchas around this topic). 
 
 * Components must be decorated with `[Serializable]` in order to be used on a blueprint for both serialization as well as the inspector UI which filters out all non-serializable components.
 * Components with non-serializable members such as native C# `Dictionary<T,TV>`, `HashSet<T>`, etc... are not supported for blueprints, even if marked as serializable and show up in the UI as additional custom serialization work is needed from the developer to make those types support serialization.
 
 An additional constraint for components to be useable by blueprints is that they must have a default constructor; this enables the blueprint inspector to instantiate them on demand from a developer.
+
+### Component Copy Methodology
+When components are copied from a blueprint to an entity, each one is copied based on it's `CopyXTo` method where X is the name of the component. The logic used in this method for copying each member differs based on the type's implementation. In general, copying each member follows these rules.
+* At a minimum and assuming none of the rules below apply, all members will be shallow-copied, meaning they will be directly assigned to the same fields on the new component. All value types, structs, and strings will always be copied by assignment, whereas reference-types will be copied this way only if none of the rules below apply.
+* To support deep-copying of reference types on a component, if any of the reference type public members of a component implement `ICloneable`, it's `Clone` method will be called in place of a shallow assignment. In this way, a developer using **EntitasRedux** is responsible for adding deep-copy support for the reference types used as members on components they implement.
+* If a member type is an array and the element type of the array does not implement `ICloneable`, a shallow copy of the array and it's contents are created and assigned to the copy component. If it does implement `ICloneable`, the array is copied and then each element is deep-copied via it's `Clone` method and assigned to the same index in the new array. Deep-copying of an element is supported for arrays up to four dimensions.
+* If a member type is a list and the element type of the list does not implement `ICloneable`, a shallow copy of the list and contents is created and assigned to the copy component. If the element type does implement `ICloneable`, a deep-copy of the list and it's elements is created and assigned to the copy component.
+
+The intent of this logic is to place the primary responsibility for whether a reference type member on a component should be shallow copied versus deep copied onto the developer as they're likely to know best whether a particular type should be copied as shallow or deep. This also avoids needing to support creating overly complex deep-copying support via reflection or other methods. With that in mind, there are edge cases to note for this copying logic.
+
+* **Collections of collections:** When creating components that have members that are collections of other collections, it's likely that these will always be shallow copied as `Systems.Collections.Generic` and other native collection types often implement `ICloneable` which returns a shallow copy of the collection and contents. If deep-copying of these kinds of structures are needed, it's recommended to create a new reference type that can wrapper the collections of collections member and have it implement `ICloneable`. In this way, the developer can take ownership of how this nested collection structure is deep-copied.
+
+**Bad Nested Collection Member Example**
+```csharp
+[Serializable]
+public class SomeCustomObject()
+{
+    public string name;
+}
+
+[Serializable]
+public class BadNestedListComponent : IComponent
+{
+    // This will always be shallow-copied.
+    public List<List<SomeCustomObject>> value;
+}
+```
+
+**Good Nested Collection Member Example**
+```csharp
+[Serializable]
+public class SomeCustomObject()
+{
+    public string name;
+}
+
+[Serializable]
+public class SomeCustomObjectList : ICloneable
+{
+    public List<List<SomeCustomObject>> value;
+
+    public SomeCustomObjectList()
+    {
+        value = new List<List<SomeCustomObject>>();
+    }
+
+    public object Clone()
+    {
+        var newList = new SomeCustomObjectList();
+        foreach(var list in value)
+        {
+            var innerList = new List<SomeCustomObject>();
+            foreach(var element in list)
+            {
+                innerList.Add(new SomeCustomObject { name = element.name});
+            }
+            newList.Add(innerList);
+        }
+        
+        return newList;
+    }
+}
+
+[Serializable]
+public class GoodNestedListComponent : IComponent
+{
+    // This will be deep-copied via SomeCustomObjectList's Clone method.
+    public SomeCustomObjectList value;    
+}
+```
+
+
