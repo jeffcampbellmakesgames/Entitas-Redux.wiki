@@ -10,11 +10,18 @@ In this tutorial, we will walk through the basic workflow steps of **EntitasRedu
 
 ## Essential ECS Concepts
 
-**EntitasRedux** is an entity-component-system framework for Unity. In this architecture, a developer defines one or more `Components` representing distinct pieces of data about an `Entity` representing an object in the ECS simulation. A developer then implements `Systems` that represent the behavior or mechanical logic of the simulation working across multiple entities. In this way `Systems` are stateless executors of game logic while most of the game's data and state lies on the `Components` of `Entities` themselves; `Entites` are little more than a simple unique object whose state is entirely contained on its `Components` and does not contain any behavior of their own other than that imparted by `Systems`.
+**EntitasRedux** is an entity-component-system framework for Unity. In this architecture using **EntitasRedux**, a developer's general workflow consists of:
 
+* Defining one or more `Components` representing distinct pieces of data about an `Entity` representing an object in the ECS simulation. 
+* Executing code-generation using **Genesis** in the Unity Editor to create and/or extend the **EntitasRedux** framework for those `Components`.
+* Implementing `Systems` that represent the stateless behaviour or mechanical logic of the simulation working across multiple entities. 
+
+In this way `Systems` are stateless executors of game logic while most of the game's data and state lies on the `Components` of `Entities` themselves; `Entites` are little more than a simple unique object whose state is entirely contained on its `Components` and does not contain any behaviour of their own other than that imparted by `Systems`.
+
+**Overview**
 * **Components:** Data
 * **Entities:** Simple Unique Objects
-* **Systems:** Behavior/Mechanics/Logic
+* **Systems:** Behaviour/Mechanics/Logic
 
 ## Setting up a Unity project with EntitasRedux
 There are a few quick, easy steps to getting a project setup:
@@ -52,10 +59,7 @@ public class PositionComponent :  IComponent
 }
 ```
 
-Now after code-generation takes place this `PositionComponent` will only be associated with entities on the `GameContext`.
-
-## Code Generation
-TODO
+Now after code-generation takes place this `PositionComponent` will only be associated with entities on the `GameContext`. Pressing `CTRL + Shift + G` on Windows or `CMD + Shift + G` on macOS to execute a code-generation run will propogate this component through the `GameContext`, creating additional entity APIs for adding, getting, replacing, and removing the `PositionComponent`.
 
 ## Creating Systems
 TODO
