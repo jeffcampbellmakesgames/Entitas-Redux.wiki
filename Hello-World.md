@@ -59,10 +59,19 @@ public class PositionComponent :  IComponent
 }
 ```
 
-Now after code-generation takes place this `PositionComponent` will only be associated with entities on the `GameContext`. Pressing `CTRL + Shift + G` on Windows or `CMD + Shift + G` on macOS to execute a code-generation run will propogate this component through the `GameContext`, creating additional entity APIs for adding, getting, replacing, and removing the `PositionComponent`.
+Now after code-generation takes place this `PositionComponent` will only be associated with entities on the `GameContext`. Pressing `CTRL + Shift + G` on Windows or `CMD + Shift + G` on macOS to execute a code-generation run will propagate this component through the `GameContext`, creating additional entity APIs for adding, getting, replacing, and removing the `PositionComponent`.
 
 ## Creating Systems
-TODO
+A system represents a specific stateless mechanical behaviour of zero or more entities in a given `Context`. An implementation of a system is typically done by implementing one or more system interfaces depending on the frequency or type of logic desired. This enables a developer to decide the type of object a system should be, whether that be a plain-old CSharp object (POCO), `MonoBehaviour`, or `ScriptableObject`.
+
+* `IInitializeSystem` => A system that executes setup logic prior to having other potential system methods executed.
+* `ITearDownSystem` => A system that executes logic one when a system is in the process of shutting down.
+* `IFixedUpdateSystem` => A system that executes one or more times based on the number of times the Unity update method `FixedUpdate`.
+* `IUpdateSystem` => A system that executes once per render frame based on the Unity `Update` method.
+* `ILateUpdateSystem` => A system that executes once per render frame based on the Unity `LateUpdate` method.
+* `ICleanupSystem` => A system that executes once per render frame after all `ILateUpdateSystem` instances have executed.
+
+TODO System Code Example
 
 ## Configuring Systems
 TODO
