@@ -1,7 +1,5 @@
 ## Overview
 
-**NOTE:** This feature is coming in release [**v1.3.0**](https://github.com/jeffcampbellmakesgames/Entitas-Redux/milestone/3) in the near future and is not present in any active release. It can be tested by pulling the latest from `develop` on this repository.
-
 A `Blueprint` offer's a developer a way to design groups of components that they can apply to an entity at will. Blueprints can be configured as a typical `MonoBehaviour`-derived component or a `ScriptableObject`. 
 
 <img src="https://github.com/jeffcampbellmakesgames/Entitas-Redux/blob/develop/Docs/Images/blueprint_so_example.png" alt="Blueprint Example" width="500"/>
