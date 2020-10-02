@@ -5,6 +5,7 @@
 - [[Support|Support]]
 - [[Contributing|Contributing]]
 - [Scripting API](https://jeffcampbellmakesgames.github.io/Entitas-Redux-API/index.html)
+- [[Release Checklist| ReleaseChecklist]]
 - [[FAQ|FAQ]]
 
 ### Manual
