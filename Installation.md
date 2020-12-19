@@ -16,7 +16,7 @@ Using the native Unity Package Manager introduced in 2017.2, you can add this li
 	"dependencies": {
 		...
 		"com.jeffcampbellmakesgames.genesis" : "https://github.com/jeffcampbellmakesgames/genesis.git#release/stable",
-		"com.jeffcampbellmakesgames.entitasredux" : "https://github.com/jeffcampbellmakesgames/entitasredux.git#release/stable",
+		"com.jeffcampbellmakesgames.entitasredux" : "https://github.com/jeffcampbellmakesgames/entitas-redux.git#release/stable",
 		...
 	}
 }
