@@ -20,7 +20,7 @@ See the example below on how to reference it.
 	"dependencies": {
 		...
 		"com.jeffcampbellmakesgames.genesis" : "https://github.com/jeffcampbellmakesgames/genesis.git#release/stable",
-		"com.jeffcampbellmakesgames.entitasredux" : "https://github.com/jeffcampbellmakesgames/entitas-redux.git#release/stable",
+		"com.jeffcampbellmakesgames.entitasredux" : "https://github.com/jeffcampbellmakesgames/entitas-redux.git#releases/stable",
 		...
 	}
 }
@@ -35,7 +35,7 @@ The url for Genesis is
 
 The url for Entitas-Redux is
 
-> https://github.com/jeffcampbellmakesgames/entitas-redux.git#release/stable
+> https://github.com/jeffcampbellmakesgames/entitas-redux.git#releases/stable
 
 ## Install via classic `.UnityPackage`
 The latest release can be found [here](https://github.com/jeffcampbellmakesgames/entitasredux/releases) as a UnityPackage file that can be downloaded and imported directly into your project's Assets folder.
