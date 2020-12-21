@@ -9,7 +9,11 @@ openupm add com.jeffcampbellmakesgames.entitasredux
 ```
 
 ## Install via GIT URL
-Using the native Unity Package Manager introduced in 2017.2, you can add this library as a package by modifying your `manifest.json` file found at `/ProjectName/Packages/manifest.json` to include it as a dependency. See the example below on how to reference it.
+Using the native Unity Package Manager introduced in 2017.2, you can add this library as a package by modifying your `manifest.json` file found at `/ProjectName/Packages/manifest.json` to include it as a dependency. You will need to have Git installed and available in your system's PATH.
+
+#### Adding the dependencies manually
+
+See the example below on how to reference it.
 
 ```
 {
@@ -21,9 +25,17 @@ Using the native Unity Package Manager introduced in 2017.2, you can add this li
 	}
 }
 ```
+#### Adding the dependencies using the Unity editor
 
+Open the package manager in the Unity editor. You can follow [these instructions](https://docs.unity3d.com/Manual/upm-ui-giturl.html) on how to install the dependencies.
 
-You will need to have Git installed and available in your system's PATH.
+The url for Genesis is
+
+> https://github.com/jeffcampbellmakesgames/genesis.git#release/stable
+
+The url for Entitas-Redux is
+
+> https://github.com/jeffcampbellmakesgames/entitas-redux.git#release/stable
 
 ## Install via classic `.UnityPackage`
 The latest release can be found [here](https://github.com/jeffcampbellmakesgames/entitasredux/releases) as a UnityPackage file that can be downloaded and imported directly into your project's Assets folder.
