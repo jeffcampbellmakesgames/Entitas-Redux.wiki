@@ -6,6 +6,15 @@
 
 This is a very small introduction on how to setup a new Github project with tests (for this I'm using xUnit but it shouldn't matter). I think it's important to mention that this is not about best practises here, it just explains the setup in its simplest form. The optional parts are mostly based on my personal preferences.
 
+## Prerequisites
+
+For this guide I'm using the following environment
+
+- Unity 2020.1.4f1
+- Unity Hub 2.4.2
+
+but it should work for all Unity versions above 2019.4.
+
 ## Setting up the repository
 
 First of all create a new repository on Github. I selected Github's Unity .gitignore template as a starting point.
