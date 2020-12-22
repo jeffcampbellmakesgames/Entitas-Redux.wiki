@@ -273,7 +273,7 @@ To take away boilerplate code you have to setup for every initialize system test
 using System;
 using JCMG.EntitasRedux;
 
-namespace Features
+namespace Tests
 {
     public abstract class InitializeSystemTests<TInitializeSystem> : SystemTests 
         where TInitializeSystem : IInitializeSystem
