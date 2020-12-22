@@ -273,21 +273,16 @@ To take away boilerplate code you have to setup for every initialize system test
 using System;
 using JCMG.EntitasRedux;
 
-namespace Tests
+namespace Features
 {
-    public abstract class SystemTests : IDisposable
+    public abstract class InitializeSystemTests<TInitializeSystem> : SystemTests 
+        where TInitializeSystem : IInitializeSystem
     {
-        protected Contexts contexts;
-        protected Systems systems;
-
-        protected SystemTests()
+        protected InitializeSystemTests()
         {
-            contexts = new Contexts();
-            systems = new Systems();
-        }
-        
-        public virtual void Dispose()
-        {
+            TInitializeSystem initializeSystem = (TInitializeSystem)Activator.CreateInstance(typeof(TInitializeSystem), contexts);
+            systems.Add(initializeSystem);
+            initializeSystem.Initialize();
         }
     }
 }
