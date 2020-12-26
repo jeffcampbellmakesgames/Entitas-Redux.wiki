@@ -94,7 +94,6 @@ crashlytics-build.properties
 # Builds
 *.apk
 *.aab
-*.unitypackage
 
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
