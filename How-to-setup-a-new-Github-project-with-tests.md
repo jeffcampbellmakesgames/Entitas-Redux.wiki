@@ -25,7 +25,7 @@ First of all create a new repository on Github. I selected Github's Unity .gitig
 
 Currently there is no golden rule for it. Github's Unity .gitignore template does not cover all the files that should be ignored. Below I will post my personal .gitignore file but please keep in mind to add files to the .gitignore file as you go. There might be more files which can be ignored later on. Edit the generated .gitignore file in the repository so that it meets your requirements.
 
-Since Unity is able to recreate its .csproj and .sln file I added them to the .gitignore.
+Since Unity is able to recreate its .csproj and .sln file I added them to the .gitignore. So keep in mind to replace this `my-new-project.sln` with your own project solution.
 
 ```
 # OS
