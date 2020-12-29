@@ -194,7 +194,7 @@ You will need a script acting as the glue between Unity and Entitas-Redux. Simpl
 ```cs
 using UnityEngine;
 
-public class GameController : MonoBehaviour
+public sealed class GameController : MonoBehaviour
 {
     private GameSystems _gameSystems;
     
