@@ -273,31 +273,6 @@ namespace Tests
 }
 ```
 
-#### Base class for all initialize system tests
-
-To take away boilerplate code you have to setup for every initialize system test create a file `InitializeSystemTests` (you can name it anything you want) and use this code
-
-```cs
-using System;
-using JCMG.EntitasRedux;
-
-namespace Tests
-{
-    public abstract class InitializeSystemTests<TInitializeSystem> : SystemTests 
-        where TInitializeSystem : IInitializeSystem
-    {
-        protected InitializeSystemTests()
-        {
-            TInitializeSystem initializeSystem = (TInitializeSystem)Activator.CreateInstance(typeof(TInitializeSystem), contexts);
-            systems.Add(initializeSystem);
-            initializeSystem.Initialize();
-        }
-    }
-}
-```
-
-### Creating tests
-
 #### Testing the initialize system
 
 Create a file for the `CreateAliveEntitySystem` tests
@@ -308,8 +283,15 @@ using Xunit;
 
 namespace Tests
 {
-    public sealed class CreateAliveEntitySystemTests : InitializeSystemTests<CreateAliveEntitySystem>
+    public sealed class CreateAliveEntitySystemTests : SystemTests
     {
+        public CreateAliveEntitySystemTests()
+        {
+            CreateAliveEntitySystem createAliveEntitySystem = new CreateAliveEntitySystem(contexts);
+            systems.Add(createAliveEntitySystem);
+            systems.Initialize();
+        }
+        
         [Fact]
         private void ItCreatesOneEntity()
         {
