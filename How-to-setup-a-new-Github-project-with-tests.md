@@ -1,6 +1,27 @@
 # Table of Contents
-
-**TODO**
+  * [Overview](#overview)
+  * [Prerequisites](#prerequisites)
+  * [Setting up the repository](#setting-up-the-repository)
+    + [Setting up the .gitignore file](#setting-up-the-gitignore-file)
+  * [Setting up the Unity project](#setting-up-the-unity-project)
+    + [Adding Entitas-Redux to the Unity project](#adding-entitas-redux-to-the-unity-project)
+    + [Genesis Setup](#genesis-setup)
+    + [Running Genesis](#running-genesis)
+  * [Starting point](#starting-point)
+    + [First component](#first-component)
+    + [First system](#first-system)
+    + [First feature](#first-feature)
+    + [GameController](#gamecontroller)
+    + [Scene setup](#scene-setup)
+    + [Running the game](#running-the-game)
+  * [Adding tests](#adding-tests)
+    + [Creating the tests project](#creating-the-tests-project)
+    + [Adding the Unity project to the solution](#adding-the-unity-project-to-the-solution)
+    + [Referencing the Unity project](#referencing-the-unity-project)
+    + [Tests boilerplate code](#tests-boilerplate-code)
+      - [Base class for all system tests](#base-class-for-all-system-tests)
+      - [Testing the initialize system](#testing-the-initialize-system)
+      - [Running the tests](#running-the-tests)
 
 ## Overview
 
