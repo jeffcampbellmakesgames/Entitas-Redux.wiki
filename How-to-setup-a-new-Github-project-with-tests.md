@@ -27,6 +27,12 @@
 
 This is a very small introduction on how to setup a new Github project with tests (for this I'm using xUnit but it shouldn't matter). I think it's important to mention that this is not about best practises here, it just explains the setup in its simplest form. The optional parts are mostly based on my personal preferences.
 
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
+
 ## Prerequisites
 
 For this guide I'm using the following environment
@@ -36,11 +42,23 @@ For this guide I'm using the following environment
 
 but it should work for all Unity versions above 2019.4.
 
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
+
 ## Setting up the repository
 
 First of all create a new repository on Github. I selected Github's Unity .gitignore template as a starting point.
 
 ![Repository setup](https://i.stack.imgur.com/RGyk3.png)
+
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
 
 ### Setting up the .gitignore file
 
@@ -122,6 +140,12 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 ```
 
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
+
 ## Setting up the Unity project
 
 First of all clone the repository locally by running (don't forget to update the git clone url to your own) 
@@ -134,9 +158,21 @@ in the terminal. Open the Unity Hub and create a new Unity project inside the ro
 
 ![Create a new project with the Unity Hub](https://i.stack.imgur.com/TRSXy.png)
 
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
+
 ### Adding Entitas-Redux to the Unity project
 
 For the installation part please have a look [here](https://github.com/jeffcampbellmakesgames/Entitas-Redux/wiki/Installation)
+
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
 
 ### Genesis Setup
 
@@ -150,11 +186,29 @@ Select the newly created `GenesisSettings` asset. There are a few settings to up
 
 * Finally, two `Context` are defined underneath the **EntitasRedux Context Names** section. In short, a `Context` is an equivalent concept to an ECS World in other frameworks, i.e, a separate simulation space each with its own distinct entities and potentially components. The two starting `Context` are "Game" and "Input"; for the purpose of this tutorial these can be left alone.
 
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
+
 ### Running Genesis
 
 Once this has been completed, pressing `CTRL + Shift + G` on Windows or `CMD + Shift + G` on macOS will execute a code-generation run. This should produce a set of barebones **EntitasRedux** framework code for the defined context(s) with zero components.
 
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
+
 ## Starting point
+
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
 
 ### First component
 
@@ -170,6 +224,12 @@ public sealed class AliveComponent : IComponent
 ```
 
 Regenerate the code to make sure other Entitas-Redux related code has access to it.
+
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
 
 ### First system
 
@@ -195,6 +255,12 @@ public sealed class CreateAliveEntitySystem : IInitializeSystem
 }
 ```
 
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
+
 ### First feature
 
 Create a new script called `GameSystems`.
@@ -208,6 +274,12 @@ public sealed class GameSystems : Feature
     }
 }
 ```
+
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
 
 ### GameController
 
@@ -229,11 +301,23 @@ public sealed class GameController : MonoBehaviour
 }
 ```
 
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
+
 ### Scene setup
 
 Create an empty GameObject and call it "GameController" (you can name it anything you want). Attach the script `GameController` to it.
 
 ![Scene setup](https://i.stack.imgur.com/8KVH3.png)
+
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
 
 ### Running the game
 
@@ -241,13 +325,31 @@ Regenerate the code to make sure everything is fine. When running the play mode 
 
 ![Playmode](https://i.stack.imgur.com/GHPZ8.png)
 
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
+
 ## Adding tests
+
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
 
 ### Creating the tests project
 
 Head over to the root of your repository. Create a new solution project with a unit test project
 
 ![Unit test project](https://i.stack.imgur.com/jyUiA.png) 
+
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
 
 ### Adding the Unity project to the solution
 
@@ -259,13 +361,31 @@ Your project should now look similiar to this
 
 ![Solution overview](https://i.stack.imgur.com/mhfkF.png)
 
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
+
 ### Referencing the Unity project
 
 In your tests project add a new reference. Select the Unity project.
 
 ![Reference the Unity project](https://i.stack.imgur.com/J27OW.png)
 
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
+
 ### Tests boilerplate code
+
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
 
 #### Base class for all system tests
 
@@ -294,6 +414,12 @@ namespace Tests
     }
 }
 ```
+
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
 
 #### Testing the initialize system
 
@@ -331,8 +457,20 @@ namespace Tests
 }
 ```
 
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
+
 #### Running the tests
 
-All tests should pass
+All tests should pass.
 
 ![Tests passing](https://i.stack.imgur.com/r4xIs.png)
+
+<p align="right">
+  <a href="#table-of-contents">
+      :arrow_up:
+  </a>
+</p>
