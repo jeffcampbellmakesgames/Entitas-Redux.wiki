@@ -333,6 +333,8 @@ Regenerate the code to make sure everything is fine. When running the play mode 
 
 ## Adding tests
 
+#### This will be reworked since you don't need an external solution anymore, you can do it with the Unity test runner now. It will be tracked here https://github.com/jeffcampbellmakesgames/Entitas-Redux/issues/38#issuecomment-755362848 ####
+
 <p align="right">
   <a href="#table-of-contents">
       :arrow_up:
