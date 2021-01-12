@@ -12,7 +12,6 @@
 ### Manual
 - [[Tutorials|Tutorials]]
     - [[Hello World|Hello World]]
-    - [[How to setup a new Github project with tests|How to setup a new Github project with tests]]
 - [[Concepts|Concepts]]
     - [[Contexts|Contexts]]
     - [[Components|Components]]
