@@ -1,38 +1,17 @@
 # Overview
 
 In this tutorial, we will walk through the basic workflow steps of **EntitasRedux** to include:
-* A quick summary of what an ECS is through essential concepts.
-* Setting up Unity for **EntitasRedux** and **Genesis**.
+* The requirements covering the ECS concepts, installation and Genesis setup.
 * Implementing one or more `Components`.
 * Using code generation to populate our `Context` with the new `Components`.
 * Creating a `System` and a Controller class.
 * Create and destroy an `Entity`
 
-## Essential ECS Concepts
+## Requirements
 
-**EntitasRedux** is an entity-component-system framework for Unity. In this architecture using **EntitasRedux**, a developer's general workflow consists of:
-
-* Defining one or more `Components` representing distinct pieces of data about an `Entity` representing an object in the ECS simulation. 
-* Executing code-generation using **Genesis** in the Unity Editor to create and/or extend the **EntitasRedux** framework for those `Components`.
-* Implementing `Systems` that represent the stateless behaviour or mechanical logic of the simulation working across multiple entities. 
-
-In this way `Systems` are stateless executors of game logic while most of the game's data and state lies on the `Components` of `Entities` themselves; `Entites` are little more than a simple unique object whose state is entirely contained on its `Components` and does not contain any behaviour of their own other than that imparted by `Systems`.
-
-**Overview**
-* **Components:** Data
-* **Entities:** Simple Unique Objects
-* **Systems:** Behaviour/Mechanics/Logic
-
-## Setting up a Unity project with EntitasRedux
-There are a few quick, easy steps to getting a project setup:
-* Follow the instructions [here](https://github.com/jeffcampbellmakesgames/Entitas-Redux#installing-entitas-redux) for adding the library to your project. I would recommend using OpenUPM to install this library and it's dependencies as it removes the need for manually importing any dependencies. At the conclusion no matter how you've chosen to import the library, you should have both **EntitasRedux** and it's dependency **Genesis** (the code-generation library) imported. 
-* Create a `GenesisSettings` asset by right-clicking in the **Project** window and selecting `Create => JCMG => Genesis => GenesisSettings`. This asset contains the configuration information needed for the code-generation steps of **EntitasRedux** to generate the application-specific framework code based on component's you've defined.
-* Select the newly created `GenesisSettings` asset. There are a few settings to update or identify here:
-    * By default zero code generation plugins are imported; this can be rectified by selecting the **Auto Import** button underneath the **General Code Generation** section.
-    * By default, any code-generated files are placed into `Assets/Generated`. This can be changed to a more desirable location by changing the relative path underneath the **Output Directory** section.
-    * Finally, two `Context` are defined underneath the **EntitasRedux Context Names** section. In short, a `Context` is an equivalent concept to an ECS World in other frameworks, i.e, a separate simulation space each with its own distinct entities and potentially components. The two starting `Context` are "Game" and "Input"; for the purpose of this tutorial these can be left alone.
-
-Once this has been completed, pressing `CTRL + Shift + G` on Windows or `CMD + Shift + G` on macOS will execute a code-generation run. This should produce a set of barebones **EntitasRedux** framework code for the defined context(s) with zero components.
+* Please have a look at the essential [ECS concepts](https://github.com/jeffcampbellmakesgames/Entitas-Redux/wiki/Concepts)
+* Entitas-Redux and Genesis are [installed](https://github.com/jeffcampbellmakesgames/Entitas-Redux/wiki/Installation) for your project
+* Genesis is [configured](https://github.com/jeffcampbellmakesgames/Entitas-Redux/wiki/Installation) for your project
 
 ## Creating Components
 A component defines a piece of data associated with an entity. A component is implemented as a plain-old CSharp object (POCO) that 
