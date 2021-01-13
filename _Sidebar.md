@@ -4,7 +4,7 @@
 - [[Getting Started|Getting Started]]
     - [[Installation|Installation]]
     - [[Genesis Setup|Genesis Setup]]
-    - [[What is an ECS?]]
+    - [[ECS Basics]]
 - [[Support|Support]]
 - [[Contributing|Contributing]]
 - [Scripting API](https://jeffcampbellmakesgames.github.io/Entitas-Redux-API/index.html)
