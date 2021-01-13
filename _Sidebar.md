@@ -1,7 +1,7 @@
 ### Main
 
 - [[Home|Home]]
-- Getting Started
+- [[Getting Started|Getting Started]]
     - [[Installation|Installation]]
     - [[Genesis Setup|Genesis Setup]]
 - [[Support|Support]]
