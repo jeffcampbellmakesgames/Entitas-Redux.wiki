@@ -1,4 +1,5 @@
-# Getting Started
+# Overview 
+
 This page covers the installation and project setup steps for getting started with **EntitasRedux**.
 
 1. [[Installation]] covers the various ways for importing or referencing **EntitasRedux** and it's dependencies.
