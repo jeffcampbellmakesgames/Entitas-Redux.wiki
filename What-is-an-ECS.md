@@ -1,4 +1,4 @@
-**EntitasRedux** is an entity-component-system framework for Unity. In this architecture using **EntitasRedux**, a developer's general workflow consists of:
+**EntitasRedux** is an entity-component-system or ECS framework for Unity. In this architecture, a developer's general workflow consists of:
 
 * Defining one or more `Components` representing distinct pieces of data about an `Entity` representing an object in the ECS simulation. 
 * Executing code-generation using **Genesis** in the Unity Editor to create and/or extend the **EntitasRedux** framework for those `Components`.
