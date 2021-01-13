@@ -1,4 +1,4 @@
-This section covers key concepts of Entitas Redux and their practical applications.
+This section covers key concepts of **EntitasRedux** and their practical applications.
 
 - [[Contexts|Contexts]] A `Context` manages the lifecycle of entities and groups and maintains pools of components.
 - [[Components|Components]] A `Component` is a unit-of-data that can be added to, removed from, or replaced on an `Entity`.
