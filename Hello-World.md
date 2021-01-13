@@ -1,7 +1,6 @@
 # Overview
 
 In this tutorial, we will walk through the basic workflow steps of **EntitasRedux** to include:
-* The requirements covering the ECS concepts, installation and Genesis setup.
 * Implementing one or more `Components`.
 * Using code generation to populate our `Context` with the new `Components`.
 * Creating a `System` and a Controller class.
@@ -9,11 +8,11 @@ In this tutorial, we will walk through the basic workflow steps of **EntitasRedu
 
 ## Requirements
 
-* Please have a look at the essential [ECS concepts](https://github.com/jeffcampbellmakesgames/Entitas-Redux/wiki/Concepts)
 * Entitas-Redux and Genesis are [installed](https://github.com/jeffcampbellmakesgames/Entitas-Redux/wiki/Installation) for your project
 * Genesis is [configured](https://github.com/jeffcampbellmakesgames/Entitas-Redux/wiki/Installation) for your project
 
 ## Creating Components
+
 A component defines a piece of data associated with an entity. A component is implemented as a plain-old CSharp object (POCO) that 
  implement `IComponent`, has a default empty constructor, and exposes its data as public fields. This enables **EntitasRedux** during code generation to scaffold it such that code is generated for the `Context` and `Entity` it's associated with, enables internal pooling for component instances, etc...
 
