@@ -1,8 +1,9 @@
 ### Main
 
 - [[Home|Home]]
-- [[Installation|Installation]]
-- [[Genesis Setup|Genesis Setup]]
+- Getting Started
+    - [[Installation|Installation]]
+    - [[Genesis Setup|Genesis Setup]]
 - [[Support|Support]]
 - [[Contributing|Contributing]]
 - [Scripting API](https://jeffcampbellmakesgames.github.io/Entitas-Redux-API/index.html)
