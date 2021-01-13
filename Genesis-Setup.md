@@ -1,6 +1,17 @@
 # Genesis Setup
 
-Create a `GenesisSettings` asset by right-clicking in the **Project** window and selecting `Create => JCMG => Genesis => GenesisSettings`. This asset contains the configuration information needed for the code-generation steps of **EntitasRedux** to generate the application-specific framework code based on component's you've defined.
+Create a `GenesisSettings` asset by either: 
+
+* Selecting the menu item `Assets => JCMG => Genesis => GenesisSettings`.
+
+<a href="https://imgur.com/aEIOxGl"><img src="https://i.imgur.com/aEIOxGl.png" title="source: imgur.com" /></a>
+* Right-clicking in the **Project** window and selecting `Create => JCMG => Genesis => GenesisSettings`. 
+
+<a href="https://imgur.com/8PzUejD"><img src="https://i.imgur.com/8PzUejD.png" title="source: imgur.com" /></a>
+
+This asset contains the configuration information needed for the code-generation steps of **EntitasRedux** to generate the application-specific framework code based on component's you've defined.
+
+<a href="https://imgur.com/wUoAn1V"><img src="https://i.imgur.com/wUoAn1V.png" title="source: imgur.com" /></a>
 
 Select the newly created `GenesisSettings` asset. There are a few settings to update or identify here:
 
@@ -8,7 +19,7 @@ Select the newly created `GenesisSettings` asset. There are a few settings to up
 
 * By default, any code-generated files are placed into `Assets/Generated`. This can be changed to a more desirable location by changing the relative path underneath the **Output Directory** section.
 
-* Finally, two `Context` are defined underneath the **EntitasRedux Context Names** section. In short, a `Context` is an equivalent concept to an ECS World in other frameworks, i.e, a separate simulation space each with its own distinct entities and potentially components. The two starting `Context` are "Game" and "Input"; for the purpose of this tutorial these can be left alone.
+* Finally, two `Context` are defined underneath the **EntitasRedux Context Names** section. In short, a `Context` is an equivalent concept to an ECS World in other frameworks, i.e, a separate simulation space each with its own distinct entities and potentially components. The two starting `Context` are **Game** and **Input**; for the purpose of this tutorial these can be left alone.
 
 ### Running Genesis
 
