@@ -8,6 +8,7 @@ In this tutorial, we will walk through the basic workflow steps of **EntitasRedu
 
 ## Requirements
 
+* If this is your first time using an ECS framework, it may be helpful to read [[ECS Basics]].
 * Entitas-Redux and Genesis are [installed](https://github.com/jeffcampbellmakesgames/Entitas-Redux/wiki/Installation) for your project
 * Genesis is [configured](https://github.com/jeffcampbellmakesgames/Entitas-Redux/wiki/Installation) for your project
 
