@@ -19,7 +19,7 @@ See the example below on how to reference it.
 {
 	"dependencies": {
 		...
-		"com.jeffcampbellmakesgames.genesis" : "https://github.com/jeffcampbellmakesgames/genesis.git#release/stable",
+		"com.jeffcampbellmakesgames.genesis" : "https://github.com/jeffcampbellmakesgames/genesis.git#upm/v1.3.0",
 		"com.jeffcampbellmakesgames.entitasredux" : "https://github.com/jeffcampbellmakesgames/entitas-redux.git#releases/stable",
 		...
 	}
@@ -31,7 +31,7 @@ Open the package manager in the Unity editor. You can follow [these instructions
 
 The url for Genesis is
 
-> https://github.com/jeffcampbellmakesgames/genesis.git#release/stable
+> https://github.com/jeffcampbellmakesgames/genesis.git#upm/v1.3.0
 
 The url for Entitas-Redux is
 
