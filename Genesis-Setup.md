@@ -1,4 +1,7 @@
-# Genesis Setup
+# Genesis Installation
+Follow the setup instructions [here](https://github.com/jeffcampbellmakesgames/Genesis/wiki/Usage) for configuring and installing Genesis.
+
+# Create GenesisSettings Asset
 
 Create a `GenesisSettings` asset by either: 
 
