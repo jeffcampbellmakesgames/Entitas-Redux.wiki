@@ -3,6 +3,7 @@
 - [[Home|Home]]
 - [[Getting Started|Getting Started]]
     - [[Installation|Installation]]
+        - [[Upgrade Instructions|Upgrade Instructions]]
     - [[Genesis Setup|Genesis Setup]]
     - [[ECS Basics]]
 - [[Support|Support]]
