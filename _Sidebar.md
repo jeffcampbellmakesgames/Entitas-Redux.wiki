@@ -5,6 +5,7 @@
     - [[Installation|Installation]]
         - [[Upgrade Instructions|Upgrade Instructions]]
     - [[Genesis Setup|Genesis Setup]]
+        - [[Writing Custom Genesis Plugins for Entitas Redux|Writing Custom Genesis Plugins for Entitas Redux]]
     - [[ECS Basics]]
 - [[Support|Support]]
 - [[Contributing|Contributing]]
