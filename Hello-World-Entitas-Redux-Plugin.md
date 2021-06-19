@@ -73,6 +73,7 @@ namespace ExamplePlugin
 ```
 
 **After Auto-Import on GenesisSettings**
+
 <a href="https://imgur.com/XXGzxnx"><img src="https://i.imgur.com/XXGzxnx.png" title="source: imgur.com" /></a>
 
 Done! From this point on when running code generation your new `ExampleERCodeGeneratorPlugin` should also execute.
