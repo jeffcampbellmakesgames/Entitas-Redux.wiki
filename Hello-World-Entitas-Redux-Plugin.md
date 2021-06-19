@@ -50,7 +50,7 @@ namespace ExamplePlugin
 }
 ```
 
-* Build the project and copy the contents of the `bin` folder to a new folder in the `Plugins` folder of your `GenesisCLI` installation.
+* Build the project and copy the contents of the `bin` folder to the `Plugins\ERPlugins` folder of your `GenesisCLI` installation along with any of the other assemblies it relies on.
 * Add the new plugin to your genesis config by either:
     * If using Unity, you can update your `GenesisSettings` asset to include your new config by selecting the `Auto Import` button on the inspector OR.
     * Generate a new Genesis config by opening the command line to the `GenesisCLI` installation folder and entering `dotnet genesis.cli.dll config create` OR.
