@@ -43,7 +43,7 @@ namespace ExamplePlugin
             // Get all context data instances
             var contextData = data.OfType<ContextData>();
 
-            // TODO Do something to generate additional
+            // TODO Do something to generate additional Entitas Redux related classes.
             return new CodeGenFile[0];
         }
     }
