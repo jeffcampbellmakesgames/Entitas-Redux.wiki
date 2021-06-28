@@ -1,6 +1,14 @@
 # Genesis Installation
 Follow the setup instructions [here](https://github.com/jeffcampbellmakesgames/Genesis/wiki/Usage) for configuring and installing Genesis.
 
+# Install Entitas Redux Plugins
+
+On the Project Settings for Genesis, once an install path has been set you will need to install the plugins for Entitas Redux. This can be done by either:
+* Clicking the button for `Install or Update All Plugins` OR
+* Clicking the button next to Entitas Redux for `Install or Update Plugin`.
+
+<a href="https://imgur.com/cj6ckXs"><img src="https://i.imgur.com/cj6ckXs.png" title="source: imgur.com" /></a>
+
 # Create GenesisSettings Asset
 
 Create a `GenesisSettings` asset by either: 
