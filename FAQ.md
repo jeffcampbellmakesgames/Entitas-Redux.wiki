@@ -1,3 +1,10 @@
+## I'm getting an error that the dotnet file does not exist! 
+
+* First, ensure you have the .Net Core 3.1 runtime installed and try again. 
+* If this does not resolve your issue, try executing the terminal command below to ensure the dotnet executable can be found in your path.
+
+`ln -s /usr/local/share/dotnet/dotnet /usr/local/bin`
+
 ## I've never used an ECS framework before; does that mean everything needs to be implemented in ECS?
 No, certainly not. An ECS is intended to help decompose a simulation into components representing data, entities representing objects, and systems representing mechanical logic. There are often time specific services or systems which don't fit well into this guise directly, such as web API, dedicated AI patterns like GOAP, or a save system. In those cases, oftentimes these are injected or assigned to dedicated systems which call into them. In this way, your ECS implementation can for example, make calls to an analytics service or system that is external to your ECS.
 
