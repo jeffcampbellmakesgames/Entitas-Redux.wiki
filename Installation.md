@@ -1,4 +1,7 @@
 # Installing Entitas Redux
+
+First, make sure your Unity project is set to use `.Net 4`, otherwise you will receive compilation errors.
+
 Using this library in your project can be done in three ways:
 
 ## Install via OpenUPM
