@@ -3,6 +3,8 @@
 ## Upgrading from older v2 Entitas-Redux to newer v2
 
 Whenever upgrading from one version of Entitas-Redux v2 to a newer version:
+* Update the package reference for Entitas Redux to the desired version.
+* You should receieve a prompt to update your Genesis CLI if one was previously installed.
 * Open the `Genesis` project settings via the menu item at `Edit -> Project Settings`.
 * If a new version of the Genesis CLI was required, you should have already received a prompt to update it. If you did not select `OK` to update it, you can select the `Update Genesis CLI` to update the executable contents.
 * Select the `Install or Update all Plugins` to extract any updates to the Entitas-Redux plugins.
