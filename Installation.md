@@ -34,7 +34,7 @@ Open the package manager in the Unity editor. You can follow [these instructions
 
 The url for Genesis is
 
-> https://github.com/jeffcampbellmakesgames/genesis.git#upm/v1.3.0
+> https://github.com/jeffcampbellmakesgames/genesis.git#release/stable
 
 The url for Entitas-Redux is
 
