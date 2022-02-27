@@ -6,3 +6,4 @@ It is effectively a fork of the [Entitas](https://github.com/sschmid/Entitas-CSh
 ## Requirements
 * **Min Unity Version**: 2019.4
 * **Scripting Runtime**: .Net 4.X
+* **.Net Core Runtime**: 3.1.X
