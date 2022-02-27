@@ -1,6 +1,6 @@
-## I'm getting an error that the dotnet file does not exist! 
+## I'm getting an error that the dotnet file does not exist or that instances of MSBuild could be detected! 
 
-* First, ensure you have the .Net Core 3.1 runtime installed and try again. 
+* First, ensure you have the .Net Core 3.1 runtime and SDK installed and try again. 
 * If this does not resolve your issue, try executing the terminal command below to ensure the dotnet executable can be found in your path.
 
 `ln -s /usr/local/share/dotnet/dotnet /usr/local/bin`
