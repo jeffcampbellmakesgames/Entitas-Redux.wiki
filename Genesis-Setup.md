@@ -24,6 +24,8 @@ This asset contains the configuration information needed for the code-generation
 
 <a href="https://imgur.com/wUoAn1V"><img src="https://i.imgur.com/wUoAn1V.png" title="source: imgur.com" /></a>
 
+(If you see something like "No Pre Processors available" instead of a dropdown menu set to "Everything", it may mean that Genesis can't find  .NET Core 3.1.)
+
 Select the newly created `GenesisSettings` asset. There are a few settings to update or identify here:
 
 * By default zero code generation plugins are imported; this can be rectified by selecting the **Auto Import** button underneath the **General Code Generation** section.
